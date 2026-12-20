@@ -1,6 +1,4 @@
-﻿using Microsoft.Azure.WebJobs.Script.Description;
-
-namespace OrderProcessingAPI.Enums
+﻿namespace OrderProcessingAPI.Enums
 {
     public enum PaymentMethod
     {

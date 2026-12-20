@@ -1,10 +1,5 @@
 ﻿using OrderProcessingAPI.DTOs;
 using OrderProcessingAPI.Entities;
-
-using OrderProcessingAPI.Exceptions;
-
-=using OrderProcessingAPI.DTOs;
-using OrderProcessingAPI.Entities;
 using OrderProcessingAPI.Exceptions;
 
 namespace OrderProcessingAPI.Validators
@@ -18,7 +13,7 @@ namespace OrderProcessingAPI.Validators
                 throw new BusinessRuleException("A valid customer id is required.");
             }
 
-            if (request.Items == null || request.Items.Count == 0)
+            if (request.OrderItems == null || request.OrderItems.Count == 0)
             {
                 throw new BusinessRuleException("At least one order item is required.");
             }
@@ -29,7 +24,7 @@ namespace OrderProcessingAPI.Validators
             }
 
             // Quantity and ProductId must be positive.
-            foreach (var item in request.Items)
+            foreach (var item in request.OrderItems)
             {
                 if (item.ProductId <= 0)
                 {
@@ -43,7 +38,7 @@ namespace OrderProcessingAPI.Validators
             }
 
             // Do not allow the same product multiple times.
-            bool hasDuplicateProducts = request.Items
+            bool hasDuplicateProducts = request.OrderItems
                 .GroupBy(i => i.ProductId)
                 .Any(g => g.Count() > 1);
 
@@ -55,7 +50,7 @@ namespace OrderProcessingAPI.Validators
 
         public void ValidateProducts(CreateOrderRequestDTO request, List<Product> products)
         {
-            var requestedProductIds = request.Items
+            var requestedProductIds = request.OrderItems
                 .Select(i => i.ProductId)
                 .Distinct()
                 .ToList();
@@ -75,7 +70,7 @@ namespace OrderProcessingAPI.Validators
                     $"{string.Join(", ", missingProductIds)}");
             }
 
-            foreach (var item in request.Items)
+            foreach (var item in request.OrderItems)
             {
                 var product = products.First(p => p.Id == item.ProductId);
 
